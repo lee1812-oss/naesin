@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>환경·기후 연표</title>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FBFBF8;--grid:#E4E8EF;--ink:#24305E;--ink2:#5B6585;--line:#CBD2E0;--yellow:#FFE45C;--sky:#A8DCF0;--card:#fff;--hid:#E9EDF5;--zebra:#F5F7FB;
+--org:#DDF1C4;--orgt:#3D6A12;--conf:#FFE7B8;--conft:#8A5A00;--ipcc:#D6ECFA;--ipcct:#1E5A85;--law:#FFD3E0;--lawt:#9C2450;--kor:#E6E0FA;--kort:#4F3A99;
+--hand:'Nanum Pen Script',cursive;--body:'Noto Sans KR','Apple SD Gothic Neo',sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1A1E29;--grid:#262C3B;--ink:#E7EAF3;--ink2:#A4ACC4;--line:#3A4258;--yellow:#9C8A1F;--sky:#2F6F88;--card:#212636;--hid:#2E3547;--zebra:#262B3B;--org:#2E4420;--orgt:#BFE59A;--conf:#4A3A16;--conft:#FFD98A;--ipcc:#1D3A52;--ipcct:#A9D6F5;--law:#4A2232;--lawt:#FFB3CA;--kor:#332A55;--kort:#CFC2FF}}
+:root[data-theme="dark"]{--paper:#1A1E29;--grid:#262C3B;--ink:#E7EAF3;--ink2:#A4ACC4;--line:#3A4258;--yellow:#9C8A1F;--sky:#2F6F88;--card:#212636;--hid:#2E3547;--zebra:#262B3B;--org:#2E4420;--orgt:#BFE59A;--conf:#4A3A16;--conft:#FFD98A;--ipcc:#1D3A52;--ipcct:#A9D6F5;--law:#4A2232;--lawt:#FFB3CA;--kor:#332A55;--kort:#CFC2FF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font-family:var(--body);-webkit-text-size-adjust:100%}
+#app{max-width:900px;margin:0 auto;padding:16px 16px 60px}
+h1{font-family:var(--hand);font-weight:400;font-size:44px;margin:4px 0 2px;line-height:1.1}
+h1 .hl{background:linear-gradient(transparent 55%,var(--yellow) 55%);padding:0 4px}
+.sub{color:var(--ink2);font-size:14px;margin:0 0 12px}
+.back{display:inline-block;color:var(--ink2);font-size:14px;text-decoration:none;margin-bottom:6px}
+.sheet{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.sm{border:1.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 14px;font:600 15px var(--body)}
+.sm.pri{background:var(--ink);color:var(--paper)}
+h2{font-size:18px;margin:20px 0 8px;padding:4px 10px;background:var(--sky);border-radius:8px;display:inline-block}
+h2:first-child{margin-top:0}
+table.yp{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.6;margin-bottom:6px}
+.yp col.c1{width:76px}.yp col.c2{width:80px}.yp col.c4{width:96px}
+.yp th{background:var(--ink);color:var(--paper);font-weight:700;font-size:14px;padding:8px 10px;text-align:left;border:1px solid var(--ink)}
+.yp td{padding:8px 10px;border:1px solid var(--line);vertical-align:top}
+.yp tbody tr:nth-child(even) td{background:var(--zebra)}
+.yp td.yr{font-weight:700;font-size:17px;white-space:nowrap}
+.yp td.dt{color:var(--ink2);white-space:nowrap}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;border-radius:6px;padding:1px 7px;white-space:nowrap}
+.t-org{background:var(--org);color:var(--orgt)}.t-conf{background:var(--conf);color:var(--conft)}.t-ipcc{background:var(--ipcc);color:var(--ipcct)}.t-law{background:var(--law);color:var(--lawt)}.t-kor{background:var(--kor);color:var(--kort)}
+.yp.pair{max-width:520px}
+.bk{display:inline-block;border-radius:6px;padding:0 4px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bk.hid{background:var(--hid);border-bottom:2px solid var(--ink2);min-width:3.2em}
+.bk.hid .a{visibility:hidden}
+.how{font-size:14px;color:var(--ink2);line-height:1.7;margin-top:14px}
+.pfoot{display:none}
+@media (max-width:560px){.sheet{padding:10px 8px}table.yp{font-size:14.5px}.yp col.c1{width:58px}.yp col.c2{width:62px}.yp col.c4{width:70px}.yp td,.yp th{padding:7px 6px}.tag{font-size:11.5px;padding:1px 5px}h1{font-size:38px}}
+@page{size:A4 portrait;margin:14mm 13mm}
+@media print{
+ :root,:root[data-theme="dark"],:root:not([data-theme="light"]){--paper:#fff;--ink:#1d2547;--ink2:#555d77;--line:#b9c0d0;--card:#fff;--zebra:#f3f5f9;--sky:#d9eef8;--org:#DDF1C4;--orgt:#3D6A12;--conf:#FFE7B8;--conft:#8A5A00;--ipcc:#D6ECFA;--ipcct:#1E5A85;--law:#FFD3E0;--lawt:#9C2450;--kor:#E6E0FA;--kort:#4F3A99}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:#fff}
+ #app{max-width:none;padding:0}
+ .back,.tools,.how,#lock{display:none!important}
+ .sheet{border:0;padding:0;border-radius:0}
+ h1{font-size:34px}
+ table.yp{font-size:11.5pt}
+ thead{display:table-header-group}
+ tr{break-inside:avoid}
+ h2{break-after:avoid}
+ .bk.hid{background:none;border:0}.bk.hid .a{visibility:visible}
+ .pfoot{display:block;margin-top:10px;font-size:9pt;color:#777}
+}
+</style></head>
+<body>
+<div id="app">
+<a class="back" href="../">← 내신 대비 학습 도우미</a>
+<h1><span class="hl">환경·기후 연표</span></h1>
+<p class="sub">역사로 탐구하는 현대 세계 · Ⅲ-3 기후변화 협약 단원 · 가연이 필기 정리</p>
+<div id="lock"></div>
+<div id="body" style="display:none">
+<div class="tools"><button class="sm pri" id="pdf">🖨️ PDF로 저장 · 인쇄</button><button class="sm" id="hy" aria-pressed="false">연도 가리기</button></div>
+<div class="sheet"><div id="main"></div><div class="pfoot">환경·기후 연표 · 역사로 탐구하는 현대 세계</div></div>
+<div class="how"><b>쓰는 법</b><br>
+🖨️ <b>PDF로 저장</b>을 누르면 인쇄 창이 떠요. 아이패드는 미리보기를 두 손가락으로 벌리거나 공유 버튼 → <b>파일에 저장</b>을 고르면 PDF가 돼요. 인쇄할 땐 가린 연도도 모두 보이게 나와요.<br>
+✏️ <b>연도 가리기</b>를 켜면 연도 칸이 가려져요. 칸을 톡 누르면 하나씩 보여요.</div>
+</div>
+</div>
+<script>
+var NS_ENC={s:"xcqoFv2CRvz+iaQylURNTg==",i:"8DMBhXxnSeJnIqtB",n:250000,c:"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"};
+(function(){
+var PWK="nsh-unlock";
+function b(s){var x=atob(s),u=new Uint8Array(x.length);for(var k=0;k<x.length;k++)u[k]=x.charCodeAt(k);return u;}
+function tryPw(pw){
+  if(!(window.crypto&&crypto.subtle))return Promise.reject(new Error("nocrypto"));
+  return crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]).then(function(km){
+    return crypto.subtle.deriveKey({name:"PBKDF2",salt:b(NS_ENC.s),iterations:NS_ENC.n,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]);
+  }).then(function(k){return crypto.subtle.decrypt({name:"AES-GCM",iv:b(NS_ENC.i)},k,b(NS_ENC.c));}).then(function(buf){return new TextDecoder().decode(buf);});
+}
+function run(code,pw){try{localStorage.setItem(PWK,pw);}catch(e){}document.getElementById("lock").innerHTML="";document.getElementById("body").style.display="";var s=document.createElement("script");s.text=code;document.body.appendChild(s);}
+function lockUI(msg){
+  var a=document.getElementById("lock");
+  a.innerHTML='<div class="sheet" style="max-width:420px"><p style="margin-top:0"><b>🔒 비밀번호를 입력해 주세요</b></p><form id="pwf" style="display:flex;gap:8px"><input id="pw" type="password" inputmode="numeric" autocomplete="off" style="flex:1;font-size:22px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;letter-spacing:6px;min-width:0"><button class="sm" type="submit">열기</button></form><p id="pwmsg" class="sub" style="color:#c0392b;margin:8px 0 0">'+(msg||"")+'</p></div>';
+  var f=document.getElementById("pwf"),inp=document.getElementById("pw");
+  f.onsubmit=function(ev){ev.preventDefault();var pw=inp.value.trim();if(!pw)return;
+    tryPw(pw).then(function(c){run(c,pw);},function(){document.getElementById("pwmsg").textContent="비밀번호가 맞지 않아요.";inp.value="";});};
+}
+var saved=null;try{saved=localStorage.getItem(PWK);}catch(e){}
+if(saved){tryPw(saved).then(function(c){run(c,saved);},function(){lockUI("");});}else lockUI("");
+})();
+</script>
+</body></html>
